@@ -1,0 +1,80 @@
+{
+ "sequence/start": {
+  "cx": 1016.5,
+  "cy": 239.0,
+  "r": 30.4,
+  "valueOff": 59
+ },
+ "sequence/density": {
+  "cx": 1127.5,
+  "cy": 238.5,
+  "r": 30.4,
+  "valueOff": 59
+ },
+ "sequence/reverse": {
+  "cx": 1242.5,
+  "cy": 236.5,
+  "r": 32.0,
+  "valueOff": 59
+ },
+ "sequence/gate": {
+  "cx": 1361.5,
+  "cy": 238.0,
+  "r": 30.3,
+  "valueOff": 59
+ },
+ "repeat/chance": {
+  "cx": 1146.0,
+  "cy": 472.5,
+  "r": 29.7,
+  "valueOff": 61
+ },
+ "repeat/level": {
+  "cx": 1252.5,
+  "cy": 472.5,
+  "r": 28.4,
+  "valueOff": 61
+ },
+ "repeat/decay": {
+  "cx": 1368.0,
+  "cy": 472.5,
+  "r": 29.9,
+  "valueOff": 61
+ },
+ "grain/size": {
+  "cx": 87.0,
+  "cy": 723.0,
+  "r": 31.3,
+  "valueOff": 59
+ },
+ "grain/spray": {
+  "cx": 209.5,
+  "cy": 722.5,
+  "r": 31.3,
+  "valueOff": 59
+ },
+ "grain/density": {
+  "cx": 330.5,
+  "cy": 722.5,
+  "r": 31.1,
+  "valueOff": 59
+ },
+ "grain/pitch": {
+  "cx": 111.5,
+  "cy": 874.0,
+  "r": 31.4,
+  "valueOff": 57
+ },
+ "grain/mix": {
+  "cx": 247.5,
+  "cy": 873.5,
+  "r": 31.1,
+  "valueOff": 57
+ },
+ "master/output": {
+  "cx": 1093.0,
+  "cy": 884.0,
+  "r": 27.9,
+  "valueOff": 49
+ }
+}

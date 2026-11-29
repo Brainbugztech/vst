@@ -1,0 +1,17 @@
+Brainbugz Sequence fuer macOS (Apple Silicon + Intel, VST3 + AU)
+
+1. Rechtsklick auf "Installieren.command" -> Oeffnen -> Oeffnen bestaetigen.
+   (Beim ersten Mal blockt macOS das Skript, weil es aus dem Internet kommt.)
+2. Das Skript kopiert VST3 und AU in deinen Plug-Ins-Ordner und entfernt die Download-Sperre.
+3. Ableton neu starten / Plugins neu scannen. Sequence ist ein Instrument (MIDI-Spur).
+
+Manuell: "Brainbugz Sequence.vst3" nach ~/Library/Audio/Plug-Ins/VST3
+         "Brainbugz Sequence.component" nach ~/Library/Audio/Plug-Ins/Components
+und im Terminal: xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins
+
+Lizenz: unten rechts steht die Version mit DEMO/LIZENZIERT, links der Knopf LIZENZ.
+Derselbe Schluessel gilt auf Windows und Mac zusammen (3 Rechner).
+Ohne Lizenz schaltet das Plugin alle 60 Sekunden kurz stumm.
+Updates: im VST-Ordner aus den Einstellungen, Vorschlag ~/Library/Audio/Plug-Ins/VST3.
+
+Eigene Presets liegen unter ~/Documents/Brain Bugz/Sequence Presets.
