@@ -1,4 +1,4 @@
-name: Build Sequence (macOS)
+name: Build Sequence (macOS + Windows)
 
 # Mac-Version von Brainbugz Sequence: VST3 + AU als Universal Binary (Apple Silicon + Intel), mit Lizenz-Center
 on:
@@ -13,6 +13,82 @@ permissions:
   contents: write
 
 jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: JUCE-Cache
+        uses: actions/cache@v4
+        with:
+          path: build/_deps
+          key: juce-8.0.9-windows-sequence
+
+      - name: Center-Schluessel (aus Secret BB_CENTER_KEYS)
+        shell: bash
+        env:
+          BB_CENTER_KEYS: ${{ secrets.BB_CENTER_KEYS }}
+        run: |
+          if [ -n "$BB_CENTER_KEYS" ]; then
+            printf '%s\n' "$BB_CENTER_KEYS" > Shared/bb_center/bb_center_keys.h
+            echo "Lizenzsystem: an"
+          else
+            echo "::warning::Secret BB_CENTER_KEYS fehlt - Sequence wird ohne Lizenzsystem gebaut"
+          fi
+
+      - name: Konfigurieren
+        shell: bash
+        run: cmake -B build -DBB_BUILD_TTS=OFF 2>&1 | tee configure.log; exit ${PIPESTATUS[0]}
+
+      - name: Bauen (VST3)
+        shell: bash
+        run: cmake --build build --config Release --target BrainbugzSequence_VST3 --parallel 2>&1 | tee build.log; exit ${PIPESTATUS[0]}
+
+      - name: Einsammeln
+        shell: bash
+        run: |
+          mkdir -p "out/Brainbugz Sequence (Windows)"
+          vst=$(find build/Plugins/Sequence -type d -name "Brainbugz Sequence.vst3" -path "*Release/VST3*" | head -1)
+          echo "VST3: $vst"
+          [ -n "$vst" ] || { echo "Plugin nicht gefunden"; exit 1; }
+          cp -R "$vst" "out/Brainbugz Sequence (Windows)/"
+          grep -h "Lizenzsystem" configure.log > out/lizenz.txt || true
+          cat out/lizenz.txt
+
+      - name: Test (pluginval)
+        continue-on-error: true
+        shell: bash
+        run: |
+          curl -fsSL -o pluginval.zip https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_Windows.zip
+          unzip -q pluginval.zip -d pv
+          ./pv/pluginval.exe --strictness-level 5 --skip-gui-tests --validate-in-process \
+            --validate "out/Brainbugz Sequence (Windows)/Brainbugz Sequence.vst3" > out/pluginval-win.txt 2>&1; echo "pluginval Exit $?" | tee -a out/pluginval-win.txt
+          tail -20 out/pluginval-win.txt
+
+      - name: Packen
+        shell: pwsh
+        run: Compress-Archive -Path "out/Brainbugz Sequence (Windows)" -DestinationPath out/Brainbugz-Sequence-Windows.zip
+
+      - name: Hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: Brainbugz-Sequence-Windows
+          path: out/Brainbugz-Sequence-Windows.zip
+
+      - name: Auf Branch "sequence-win-build" ablegen
+        shell: bash
+        run: |
+          mkdir pub && cp out/Brainbugz-Sequence-Windows.zip out/lizenz.txt pub/
+          cp out/pluginval-win.txt pub/ 2>/dev/null || true
+          echo "Commit: $GITHUB_SHA" > pub/info.txt
+          cd pub
+          git init -q -b sequence-win-build
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A && git commit -q -m "Windows-Build ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" sequence-win-build
+
   mac:
     strategy:
       fail-fast: false
