@@ -1,0 +1,560 @@
+
+    AU Validation Tool
+    Version: 1.10.0 
+    Copyright 2003-2019, Apple Inc. All Rights Reserved.
+    Specify -h (-help) for command options
+
+--------------------------------------------------
+VALIDATING AUDIO UNIT: 'aumu' - 'Bsqn' - 'Bbgz'
+--------------------------------------------------
+Manufacturer String: Brain Bugz
+AudioUnit Name: Brainbugz Sequence
+Component Version: 0.2.0 (0x200)
+
+* * PASS
+--------------------------------------------------
+TESTING OPEN TIMES:
+COLD:
+Time to open AudioUnit:         90.484 ms
+WARM:
+Time to open AudioUnit:         2.894  ms
+This AudioUnit is a version 2 implementation.
+FIRST TIME:
+Time for initialization:        0.219 ms
+
+* * PASS
+--------------------------------------------------
+VERIFYING DEFAULT SCOPE FORMATS:
+Input Scope Bus Configuration:
+ Default Bus Count:0
+
+Output Scope Bus Configuration:
+ Default Bus Count:1
+    Bus Name: Output
+    Default Format: AudioStreamBasicDescription:  2 ch,  44100 Hz, Float32, deinterleaved
+    Has Channel Layouts: 0x650002 0x660002 0x670002 0x6A0002 
+    Default Layout:
+	Tag=0x650002, Num Chan Descs=0
+
+* * PASS
+--------------------------------------------------
+VERIFYING REQUIRED PROPERTIES:
+
+* * PASS
+--------------------------------------------------
+VERIFYING RECOMMENDED PROPERTIES:
+  VERIFYING PROPERTY: Latency
+    PASS
+
+* * PASS
+--------------------------------------------------
+VERIFYING OPTIONAL PROPERTIES:
+  VERIFYING PROPERTY: Tail Time
+    PASS
+  VERIFYING PROPERTY: Bypass Effect
+    PASS
+
+* * PASS
+--------------------------------------------------
+VERIFYING SPECIAL PROPERTIES:
+
+VERIFYING CUSTOM UI
+Cocoa Views Available: 1
+  JUCE_AUCocoaViewClass_8bc1d70f3a21edc2
+    PASS
+
+HAS FACTORY PRESETS
+    ID:   0    Name: Init
+    ID:   1    Name: Tight 16ths
+    ID:   2    Name: Bar End Stutter
+    ID:   3    Name: Livecut Ends
+    ID:   4    Name: Long Cuts
+    ID:   5    Name: Glitch Rain
+    ID:   6    Name: Locked Groove
+    ID:   7    Name: Triplet Shuffle
+    ID:   8    Name: Sparse Hits
+    ID:   9    Name: Grain Haze
+    ID:  10    Name: Shimmer Chops
+    ID:  11    Name: Half Bar Roll
+
+VERIFYING CLASS INFO
+    PASS
+
+TESTING HOST CALLBACKS
+    PASS
+
+* * PASS
+--------------------------------------------------
+PUBLISHED PARAMETER INFO:
+
+# # # 52 Global Scope Parameters:
+Parameter ID:110414
+Name: Output
+Parameter Type: Generic
+Values: Minimum = -24.0 dB, Default = 0.0 dB, Maximum = 12.0 dB
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:3165387
+Name: Gate
+Parameter Type: Generic
+Values: Minimum = 10 %, Default = 85 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:3180586
+Name: Grain
+Parameter Type: Boolean
+Values: Minimum = Off, Default = Off, Maximum = On
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:3327275
+Name: Lock
+Parameter Type: Boolean
+Values: Minimum = Off, Default = Off, Maximum = On
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:3475613
+Name: Slot 1 On
+Parameter Type: Boolean
+Values: Minimum = Off, Default = On, Maximum = On
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:3476574
+Name: Slot 2 On
+Parameter Type: Boolean
+Values: Minimum = Off, Default = On, Maximum = On
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:3477535
+Name: Slot 3 On
+Parameter Type: Boolean
+Values: Minimum = Off, Default = On, Maximum = On
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:3478496
+Name: Slot 4 On
+Parameter Type: Boolean
+Values: Minimum = Off, Default = On, Maximum = On
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:3479457
+Name: Slot 5 On
+Parameter Type: Boolean
+Values: Minimum = Off, Default = On, Maximum = On
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:3480418
+Name: Slot 6 On
+Parameter Type: Boolean
+Values: Minimum = Off, Default = On, Maximum = On
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:3493088
+Name: Rate
+Parameter Type: Indexed
+Values: Minimum = 1/8, Default = 1/16, Maximum = 1/16T
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 5
+Value: 0,  String: 1/8
+Value: 1,  String: 1/16
+Value: 2,  String: 1/32
+Value: 3,  String: 1/8T
+Value: 4,  String: 1/16T
+  -parameter PASS
+
+Parameter ID:3526257
+Name: Seed
+Parameter Type: Generic
+Values: Minimum = 0, Default = 1, Maximum = 9999
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:3534794
+Name: Snap To Transients
+Parameter Type: Boolean
+Values: Minimum = Off, Default = On, Maximum = On
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:3641992
+Name: Warp
+Parameter Type: Indexed
+Values: Minimum = OFF, Default = STRETCH, Maximum = STRETCH
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 3
+Value: 0,  String: OFF
+Value: 1,  String: REPITCH
+Value: 2,  String: STRETCH
+  -parameter PASS
+
+Parameter ID:98596209
+Name: Grain Mix
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 40 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:107741476
+Name: Slot 1 Level
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 100 %, Maximum = 150 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:107771267
+Name: Slot 2 Level
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 100 %, Maximum = 150 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:107801058
+Name: Slot 3 Level
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 100 %, Maximum = 150 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:107830849
+Name: Slot 4 Level
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 100 %, Maximum = 150 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:107860640
+Name: Slot 5 Level
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 100 %, Maximum = 150 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:107890431
+Name: Slot 6 Level
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 100 %, Maximum = 150 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:108400476
+Name: Repeat
+Parameter Type: Boolean
+Values: Minimum = Off, Default = Off, Maximum = On
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:109757538
+Name: Start Random
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 60 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:264446229
+Name: Grain Pitch
+Parameter Type: Generic
+Values: Minimum = ±0.0 st, Default = ±0.0 st, Maximum = ±12.0 st
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:267423362
+Name: Grain Spray
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 30 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:466741476
+Name: Slot 1 Start
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 0 %, Maximum = 95 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:495370627
+Name: Slot 2 Start
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 0 %, Maximum = 95 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:523999778
+Name: Slot 3 Start
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 0 %, Maximum = 95 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:524684849
+Name: Repeat Chance
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 100 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:552628929
+Name: Slot 4 Start
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 0 %, Maximum = 95 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:581258080
+Name: Slot 5 Start
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 0 %, Maximum = 95 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:609887231
+Name: Slot 6 Start
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 0 %, Maximum = 95 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:908726673
+Name: Grain Density
+Parameter Type: Generic
+Values: Minimum = 1.0 x, Default = 4.0 x, Maximum = 8.0 x
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:909177740
+Name: Grain Size
+Parameter Type: Generic
+Values: Minimum = 10 ms, Default = 60 ms, Maximum = 250 ms
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:909192742
+Name: Grain Sync
+Parameter Type: Boolean
+Values: Minimum = Off, Default = On, Maximum = On
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1041094415
+Name: Length Max
+Parameter Type: Generic
+Values: Minimum = 1, Default = 4, Maximum = 8
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1041094653
+Name: Length Min
+Parameter Type: Generic
+Values: Minimum = 1, Default = 1, Maximum = 8
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1093722909
+Name: Repeat Rate
+Parameter Type: Indexed
+Values: Minimum = AUTO, Default = 1/16, Maximum = 1/32
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 5
+Value: 0,  String: AUTO
+Value: 1,  String: 1/8
+Value: 2,  String: 1/16
+Value: 3,  String: 1/16T
+Value: 4,  String: 1/32
+  -parameter PASS
+
+Parameter ID:1093974505
+Name: Repeat Zone
+Parameter Type: Indexed
+Values: Minimum = Last 1/8, Default = Last 1/4, Maximum = Last 1/2
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 3
+Value: 0,  String: Last 1/8
+Value: 1,  String: Last 1/4
+Value: 2,  String: Last 1/2
+  -parameter PASS
+
+Parameter ID:1099846370
+Name: Reverse
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 10 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1192739638
+Name: Slot 1 Tune
+Parameter Type: Generic
+Values: Minimum = -24 st, Default = 0 st, Maximum = +24 st
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1193663159
+Name: Slot 2 Tune
+Parameter Type: Generic
+Values: Minimum = -24 st, Default = 0 st, Maximum = +24 st
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1194586680
+Name: Slot 3 Tune
+Parameter Type: Generic
+Values: Minimum = -24 st, Default = 0 st, Maximum = +24 st
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1195510201
+Name: Slot 4 Tune
+Parameter Type: Generic
+Values: Minimum = -24 st, Default = 0 st, Maximum = +24 st
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1196433722
+Name: Slot 5 Tune
+Parameter Type: Generic
+Values: Minimum = -24 st, Default = 0 st, Maximum = +24 st
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1197357243
+Name: Slot 6 Tune
+Parameter Type: Generic
+Values: Minimum = -24 st, Default = 0 st, Maximum = +24 st
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1355416897
+Name: Pattern
+Parameter Type: Indexed
+Values: Minimum = A, Default = A, Maximum = D
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 4
+Value: 0,  String: A
+Value: 1,  String: B
+Value: 2,  String: C
+Value: 3,  String: D
+  -parameter PASS
+
+Parameter ID:1356393360
+Name: Pattern Length
+Parameter Type: Indexed
+Values: Minimum = 1 Bar, Default = 1 Bar, Maximum = 4 Bars
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 3
+Value: 0,  String: 1 Bar
+Value: 1,  String: 2 Bars
+Value: 2,  String: 4 Bars
+  -parameter PASS
+
+Parameter ID:1552717032
+Name: Density
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 90 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1680328989
+Name: Repeat Decay
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 25 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1681761406
+Name: Repeat Every
+Parameter Type: Indexed
+Values: Minimum = 1 Bar, Default = 1 Bar, Maximum = 4 Bars
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 3
+Value: 0,  String: 1 Bar
+Value: 1,  String: 2 Bars
+Value: 2,  String: 4 Bars
+  -parameter PASS
+
+Parameter ID:1687735527
+Name: Repeat Level
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 80 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Testing that parameters retain value across reset and initialization
+  PASS
+
+* * PASS
+--------------------------------------------------
+FORMAT TESTS:
+
+Reported Channel Capabilities (explicit):
+      [0, 2]  
+
+No Input, Output Chans:
+0-1   0-2   0-4   0-5   0-6   0-7   0-8
+      X                                   
+
+# # AudioChannelLayouts (4), Output Scope:
+ChannelLayout is Writable: T
+The Unit publishes the following Channel Layouts:
+  0x650002, 0x660002, 0x670002, 0x6A0002, 
+
+Is Audio Channel Layout Available:
+Mono    Stereo  Binau.  AU_4    Ambi.   AU_5    AU_5_0  AU_6    AU_6_0  AU_7_0  AU_7_0F AU_8    AU_5_1  AU_6_1  AU_7_1  AU_7_1F 
+        X       X                                                                                                               
+
+Current Format:AudioStreamBasicDescription:  2 ch,  44100 Hz, Float32, deinterleaved
+Current Format Tag = 0x650002, New Format Tag = 0x650002, Successsful
+
+Current Format:AudioStreamBasicDescription:  2 ch,  44100 Hz, Float32, deinterleaved
+Current Format Tag = 0x650002, New Format Tag = 0x6A0002, Successsful
+
+* * PASS
+--------------------------------------------------
+RENDER TESTS:
+
+Output Format: AudioStreamBasicDescription:  2 ch,  44100 Hz, Float32, deinterleaved
+Render Test at 512 frames
+Slicing Render Test at 64 frames
+  PASS
+
+
+Render Test at 64 frames, sample rate: 22050 Hz
+Render Test at 137 frames, sample rate: 96000 Hz
+Render Test at 4096 frames, sample rate: 48000 Hz
+Render Test at 4096 frames, sample rate: 192000 Hz
+Render Test at 4096 frames, sample rate: 11025 Hz
+Render Test at 512 frames, sample rate: 44100 Hz
+  PASS
+
+Bad Max Frames - Render should fail
+  PASS
+
+Checking parameter setting
+Using AudioUnitSetParameter
+Using AudioUnitScheduleParameter
+  PASS
+
+Checking ramped parameter scheduling
+  PASS
+
+Test MIDI
+  PASS
+
+* * PASS
+--------------------------------------------------
+AU VALIDATION SUCCEEDED.
+--------------------------------------------------
+auval Exit 0
