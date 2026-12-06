@@ -1,0 +1,79 @@
+name: Highalyzer Mac
+
+on:
+  push:
+    branches: [ claude/highalyzer-mac ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  mac:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Konfigurieren (Universal: Apple Silicon + Intel)
+        run: |
+          cmake -B build -DCMAKE_BUILD_TYPE=Release \
+                -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" \
+                -DCMAKE_OSX_DEPLOYMENT_TARGET=10.13
+
+      - name: Bauen
+        run: |
+          set -o pipefail
+          cmake --build build --config Release --parallel 4 --target Highalyzer_VST3 Highalyzer_AU 2>&1 | tee build.log
+
+      - name: Signieren (ad-hoc) + Paket
+        run: |
+          set -e
+          mkdir -p pkg/Highalyzer-Mac
+          cp -R build/Highalyzer_artefacts/Release/VST3/Highalyzer.vst3 pkg/Highalyzer-Mac/
+          cp -R build/Highalyzer_artefacts/Release/AU/Highalyzer.component pkg/Highalyzer-Mac/
+          codesign --force --deep --sign - pkg/Highalyzer-Mac/Highalyzer.vst3
+          codesign --force --deep --sign - pkg/Highalyzer-Mac/Highalyzer.component
+          cp mac/Installieren.command "mac/LIES MICH (Mac).txt" pkg/Highalyzer-Mac/
+          chmod +x pkg/Highalyzer-Mac/Installieren.command
+          lipo -info pkg/Highalyzer-Mac/Highalyzer.vst3/Contents/MacOS/Highalyzer | tee -a test.log
+          cd pkg && ditto -c -k --keepParent Highalyzer-Mac ../Highalyzer-Mac.zip
+
+      - name: Test AU (auval)
+        continue-on-error: true
+        run: |
+          mkdir -p ~/Library/Audio/Plug-Ins/Components
+          cp -R pkg/Highalyzer-Mac/Highalyzer.component ~/Library/Audio/Plug-Ins/Components/
+          killall -9 AudioComponentRegistrar || true
+          sleep 2
+          auval -v aufx Hlyz Psyh 2>&1 | tail -40 | tee -a test.log
+
+      - name: Test VST3 (pluginval)
+        continue-on-error: true
+        run: |
+          curl -fsSL -o pluginval.zip https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_macOS.zip
+          unzip -q pluginval.zip
+          ./pluginval.app/Contents/MacOS/pluginval --strictness-level 5 --skip-gui-tests --validate-in-process \
+             --validate pkg/Highalyzer-Mac/Highalyzer.vst3 2>&1 | tail -40 | tee -a test.log
+
+      - name: Hochladen (Download im Actions-Tab)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Highalyzer-Mac
+          path: Highalyzer-Mac.zip
+
+      - name: Ergebnis auf Branch "highalyzer-mac-out" ablegen
+        if: always()
+        run: |
+          mkdir out
+          [ -f Highalyzer-Mac.zip ] && cp Highalyzer-Mac.zip out/
+          [ -f test.log ] && cp test.log out/
+          grep -E "error|fatal" build.log | sort -u | head -200 > out/errors.txt || true
+          tail -200 build.log > out/build-tail.txt || true
+          echo "Commit: $GITHUB_SHA" > out/info.txt
+          cd out
+          git init -q -b highalyzer-mac-out
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Highalyzer Mac ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" highalyzer-mac-out

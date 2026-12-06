@@ -1,0 +1,23 @@
+HIGHALYZER by PSYTOHIGH – Mac-Version (v1.0.0)
+==============================================
+Laeuft auf Apple Silicon (M1/M2/M3/M4) und Intel-Macs, ab macOS 10.13.
+Enthalten: Highalyzer.vst3 (VST3) und Highalyzer.component (Audio Unit).
+
+INSTALLIEREN (einfach)
+1. Rechtsklick auf "Installieren.command" -> "Oeffnen" -> nochmal "Oeffnen" bestaetigen.
+   (Doppelklick geht beim ersten Mal nicht, weil die Datei nicht von Apple signiert ist.)
+2. Ableton neu starten. Plug-Ins -> Psytohigh -> Highalyzer.
+
+Falls macOS "Oeffnen" gar nicht anbietet:
+Systemeinstellungen -> Datenschutz & Sicherheit -> ganz unten "Trotzdem oeffnen".
+
+INSTALLIEREN (von Hand)
+- Highalyzer.vst3 nach  ~/Library/Audio/Plug-Ins/VST3/
+- Highalyzer.component nach  ~/Library/Audio/Plug-Ins/Components/
+- Dann im Terminal:
+  xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/Highalyzer.vst3 ~/Library/Audio/Plug-Ins/Components/Highalyzer.component
+
+In Ableton: Einstellungen -> Plug-Ins -> "VST3 Plug-In Custom Folder" bzw. "Audio Units verwenden" muss an sein.
+
+FREISCHALTEN
+Unten rechts auf KEY EINGEBEN klicken. Key: 666
